@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Remote Intelligent Companion Robot System",
+    "time": "2024.06 - 2024.12",
+    "techStack": ["Node.js", "Express.js", "PostgreSQL", "Docker", "MQTT", "JWT", "Sequelize ORM"],
+    "role": "Developed a \"cloud-edge-device\" collaborative architecture remote intelligent companion robot system, with core backend cloud platform responsible for elderly safety monitoring, data processing, alert coordination, and mobile app interaction.",
+    "achievement": "**System Performance**:\n- Significantly optimized API response time, with event reporting interface average latency of **90.60ms** (target ≤ 100ms)\n- Successfully supported **100+ device concurrent connections**, with fall event processing full-chain average latency of **382ms**\n- Achieved **100% reliability** for user authentication and device binding functions\n\n**Technical Highlights**:\n- Adopted layered architecture and Docker/Docker Compose containerized deployment\n- Integrated JWT multi-token authentication and bcrypt password hashing\n- Solved multi-protocol synchronization issues between HTTP and MQTT through event queues and callback mechanisms"
+  },
+  {
+    "title": "Hong Kong Real-time Parking Information System",
+    "time": "2024.03 - 2024.05",
+    "techStack": ["JavaScript", "Node-RED", "MongoDB", "RESTful API", "Docker"],
+    "role": "As core developer, responsible for system architecture design, data collection/storage module development, real-time visualization implementation, and leading team collaboration and documentation.",
+    "achievement": "**Project Highlights**:\n- **High Real-time Performance**: Through multi-threaded asynchronous request optimization, ensured parking space information update delay **under 5 minutes**\n- **Modular Architecture**: Designed layered data flow (collection→storage→processing→display), improving system maintainability\n- **User Experience**: Dashboard provides regional vacancy ratio analysis and **Top5 high-availability area recommendations**\n\n**Technical Implementation**:\n- Based on Hong Kong government open data platform API, scheduled parking lot data crawling every 10 minutes\n- Used Docker to deploy MongoDB cluster, designed document-based data structure for real-time vacancy information storage\n- Used Node-RED Worldmap plugin for dynamic parking status reflection through color coding (green/orange/red)"
+  },
+  {
+    "title": "ESP32 Xiaozhi Server Development",
+    "time": "2025.02",
+    "techStack": ["Python", "webdriver", "selenium", "MySQL", "Data Science", "NLP"],
+    "role": "Analyzed dynamic web page structures, designed Python-based automated tools for data crawling. Designed and built project database, responsible for data management and maintenance.",
+    "achievement": "**Key Results**:\n- Applied **data science, natural language processing, and sentiment analysis techniques** for data mining and analysis\n- Built complete data collection, storage, and analysis pipeline\n- Implemented automated data extraction and processing for dynamic web pages"
+  }
+]

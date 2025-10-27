@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leiwencheng - 个人简历</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Marked.js CDN for Markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mono': ['JetBrains Mono', 'Consolas', 'monospace'],
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 50px -12px rgba(6, 182, 212, 0.25), 0 0 0 1px rgba(6, 182, 212, 0.1);
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .tech-tag {
+            transition: all 0.2s ease;
+        }
+        .tech-tag:hover {
+            background-color: rgba(6, 182, 212, 0.3);
+            transform: scale(1.05);
+        }
+        .project-title {
+            background: linear-gradient(135deg, #ffffff, #e5e7eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            background-color: rgba(6, 182, 212, 0.2);
+            border-bottom: 2px solid #06b6d4;
+        }
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .carousel-slide {
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        .landing-card {
+            min-height: 400px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        .sidebar {
+            position: sticky;
+            top: 140px;
+            max-height: calc(100vh - 160px);
+            overflow-y: auto;
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(6, 182, 212, 0.3);
+            border-radius: 3px;
+        }
+        .sidebar-link {
+            transition: all 0.2s ease;
+        }
+        .sidebar-link:hover {
+            color: #06b6d4;
+            transform: translateX(4px);
+        }
+        .sidebar-link.active {
+            color: #06b6d4;
+            border-left: 2px solid #06b6d4;
+        }
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen">
+    <!-- Header with Navigation -->
+    <header class="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold gradient-text">Leiwencheng</h1>
+                <button id="lang-switch" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg transition-colors duration-200 font-medium">
+                    <span id="lang-text">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="sticky top-[73px] z-40 bg-gray-900/95 backdrop-blur-sm border-b border-gray-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex space-x-1" id="tab-navigation">
+                <button class="tab-button active px-6 py-3 text-sm font-medium text-gray-300 hover:text-cyan-400" data-tab="landing">
+                    <span class="tab-text-home">首页</span>
+                </button>
+                <button class="tab-button px-6 py-3 text-sm font-medium text-gray-300 hover:text-cyan-400" data-tab="projects">
+                    <span class="tab-text-projects">项目</span>
+                </button>
+                <button class="tab-button px-6 py-3 text-sm font-medium text-gray-300 hover:text-cyan-400" data-tab="personal">
+                    <span class="tab-text-personal">个人内容</span>
+                </button>
+                <button class="tab-button px-6 py-3 text-sm font-medium text-gray-300 hover:text-cyan-400" data-tab="contact">
+                    <span class="tab-text-contact">联系方式</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content with Sidebar Layout -->
+    <div class="flex justify-center">
+        <!-- Left Sidebar -->
+        <aside class="hidden lg:block w-48 flex-shrink-0 px-4 sidebar" id="left-sidebar">
+            <nav class="space-y-2" id="left-sidebar-nav">
+                <!-- Will be populated by JavaScript -->
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="max-w-5xl flex-1 px-6 py-8" id="main-content">
+        <!-- Landing Page -->
+        <section id="landing-tab" class="tab-content active">
+            <!-- Hero Section -->
+            <div class="mb-12" id="hero-section">
+                <div class="bg-gradient-to-r from-cyan-600/20 to-blue-600/20 rounded-2xl p-12 border border-cyan-500/30">
+                    <h1 class="text-5xl font-bold mb-6 gradient-text text-center">Leiwencheng</h1>
+                    <p class="text-xl text-gray-300 text-center mb-8 max-w-3xl mx-auto" id="hero-description">
+                        热爱AI行业及技术，热爱创造事物的过程，希望创造有价值的互联网产品，将前沿科学技术真正地用到社会实处。
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                        <div class="bg-gray-800/50 rounded-xl p-6 border border-cyan-500/20 text-center">
+                            <div class="text-4xl font-bold text-cyan-400 mb-3">4+</div>
+                            <div class="text-sm text-gray-400" id="stat-projects">AI & Machine Learning Projects</div>
+                        </div>
+                        <div class="bg-gray-800/50 rounded-xl p-6 border border-cyan-500/20 text-center">
+                            <div class="text-4xl font-bold text-cyan-400 mb-3">3</div>
+                            <div class="text-sm text-gray-400" id="stat-backend">Backend Development Projects</div>
+                        </div>
+                        <div class="bg-gray-800/50 rounded-xl p-6 border border-cyan-500/20 text-center">
+                            <div class="text-4xl font-bold text-cyan-400 mb-3">5+</div>
+                            <div class="text-sm text-gray-400" id="stat-total">Total Projects</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Projects Section -->
+            <div class="mb-12" id="featured-projects-section">
+                <h2 class="text-3xl font-bold mb-8 text-cyan-400 text-center" id="featured-title">特色项目</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="featured-projects">
+                    <!-- Featured projects will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="mb-12" id="skills-section">
+                <h2 class="text-3xl font-bold mb-8 text-cyan-400 text-center" id="skills-title">核心技能</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="skills-grid">
+                    <!-- Skills will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Tab -->
+        <section id="projects-tab" class="tab-content">
+            <!-- AI/ML Projects -->
+            <div id="ai-ml" class="mb-12">
+                <!-- Title will be dynamically inserted here -->
+            </div>
+
+            <!-- Backend Projects -->
+            <div id="backend" class="mb-12">
+                <!-- Title will be dynamically inserted here -->
+            </div>
+
+            <!-- Data Mining Projects -->
+            <div id="data-mining" class="mb-12">
+                <!-- Title will be dynamically inserted here -->
+            </div>
+
+            <!-- EE/Embedded Projects -->
+            <div id="ee-embedded" class="mb-12">
+                <!-- Title will be dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Personal Content Tab -->
+        <section id="personal-tab" class="tab-content">
+            <!-- Header Section -->
+            <div class="mb-12 text-center pb-8 border-b border-gray-700">
+                <h1 class="text-4xl font-bold mb-2 gradient-text" id="personal-name">Leiwencheng</h1>
+                <p class="text-gray-400 text-lg" id="personal-education">BEng (BJTU IE) / MSc (HKU CS)</p>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="mb-8" id="contact-section">
+                <div class="flex flex-col md:flex-row gap-4 text-sm">
+                    <div class="flex-1">
+                        <span class="text-cyan-400 mr-2">📧</span>
+                        <span class="text-gray-300" id="personal-email-1">1371312849@qq.com</span>
+                        <span class="text-gray-500 mx-2">|</span>
+                        <span class="text-gray-300" id="personal-email-2">leiwencheng@163.com</span>
+                    </div>
+                    <div class="flex-1">
+                        <span class="text-cyan-400 mr-2">📱</span>
+                        <span class="text-gray-300" id="personal-phone-1">(+86) 1817622815</span>
+                        <span class="text-gray-500 mx-2">|</span>
+                        <span class="text-gray-300" id="personal-phone-2">(+852) 59563887</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programming Skills -->
+            <div class="mb-8" id="programming-skills-section">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-4" id="programming-title">编程语言与工具</h2>
+                <div class="space-y-3">
+                    <div>
+                        <div class="text-sm text-gray-400 mb-1" id="programming-proficient-label">精通</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag inline-block bg-cyan-600/20 text-cyan-300 px-3 py-1 rounded-md text-sm font-medium">C/C++</span>
+                            <span class="tech-tag inline-block bg-cyan-600/20 text-cyan-300 px-3 py-1 rounded-md text-sm font-medium">Python</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-400 mb-1" id="programming-skilled-label">熟练使用</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag inline-block bg-gray-700 text-gray-300 px-3 py-1 rounded-md text-sm">Matlab</span>
+                            <span class="tech-tag inline-block bg-gray-700 text-gray-300 px-3 py-1 rounded-md text-sm">Multisim</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-400 mb-1" id="programming-familiar-label">了解</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tech-tag inline-block bg-gray-700 text-gray-300 px-3 py-1 rounded-md text-sm">Golang</span>
+                            <span class="tech-tag inline-block bg-gray-700 text-gray-300 px-3 py-1 rounded-md text-sm">Verilog</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Capabilities -->
+            <div class="mb-8" id="ai-capabilities-section">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-4" id="ai-title">AI与产品能力</h2>
+                <div class="space-y-4">
+                    <div class="border-l-2 border-cyan-500 pl-4">
+                        <div class="text-sm font-semibold text-cyan-400 mb-1" id="ai-deep">深度理解</div>
+                        <p class="text-gray-300 text-sm leading-relaxed" id="ai-deep-desc">LLM及其技术原理，AI模型开发流程、应用场景、性能指标与局限性</p>
+                    </div>
+                    <div class="border-l-2 border-cyan-500 pl-4">
+                        <div class="text-sm font-semibold text-cyan-400 mb-1" id="ai-basic">基础能力</div>
+                        <p class="text-gray-300 text-sm leading-relaxed" id="ai-basic-desc">具备将AI技术转化为实际产品功能的能力基础</p>
+                    </div>
+                    <div class="border-l-2 border-cyan-500 pl-4">
+                        <div class="text-sm font-semibold text-cyan-400 mb-1" id="ai-background">背景优势</div>
+                        <p class="text-gray-300 text-sm leading-relaxed" id="ai-background-desc">具有扎实的软硬件背景，了解AIoT产品</p>
+                    </div>
+                    <div class="border-l-2 border-cyan-500 pl-4">
+                        <div class="text-sm font-semibold text-cyan-400 mb-1" id="ai-data">数据驱动</div>
+                        <p class="text-gray-300 text-sm leading-relaxed" id="ai-data-desc">具备利用数据分析验证方案、驱动决策、量化成果的经验</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Language Proficiency -->
+            <div class="mb-8" id="languages-section">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-4" id="languages-title">语言能力</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="flex justify-between items-center py-2 border-b border-gray-700">
+                        <span class="text-gray-300">🇨🇳 中文</span>
+                        <span class="text-sm text-cyan-400">母语</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-700">
+                        <span class="text-gray-300">🇭🇰 粤语</span>
+                        <span class="text-sm text-cyan-400">母语</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-700">
+                        <span class="text-gray-300">🇬🇧 英语</span>
+                        <span class="text-sm text-cyan-400" id="english-level">熟练（雅思7.0，CET6 536）</span>
+                    </div>
+                    <div class="flex justify-between items-center py-2 border-b border-gray-700">
+                        <span class="text-gray-300">🇯🇵 日语</span>
+                        <span class="text-sm text-cyan-400" id="japanese-level">简单沟通</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Vision -->
+            <div class="mb-8 bg-gradient-to-r from-cyan-600/10 to-blue-600/10 rounded-xl p-6 border border-cyan-500/20">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-3" id="vision-title">个人愿景</h2>
+                <p class="text-gray-300 leading-relaxed" id="vision-text">热爱AI行业及技术，热爱创造事物的过程，希望创造有价值的互联网产品，将前沿科学技术真正地用到社会实处。</p>
+            </div>
+
+            <!-- Others & Achievements Section -->
+            <div class="mb-12" id="others-achievements">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-6 flex items-center">
+                    <span class="mr-3">💼</span>
+                    <span id="others-title">实习、课程与其他成就</span>
+                </h2>
+                
+                <!-- Internships -->
+                <div class="mb-8" id="internships-section">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="mr-2">🎓</span>
+                        <span id="internship-title">实习经历</span>
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Internship 1 -->
+                        <div class="bg-gray-800/50 rounded-xl p-6 border border-cyan-500/20">
+                            <div class="flex items-start justify-between mb-3">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-1">凡尔康 AI研发实习生</h4>
+                                    <p class="text-sm text-gray-400">AI R&D Intern</p>
+                                </div>
+                                <span class="text-sm text-gray-400 bg-gray-700 px-3 py-1 rounded-full">2024/05 - 2024/06</span>
+                            </div>
+                            <div class="mb-3">
+                                <div class="text-xs text-cyan-400 mb-2">技术栈</div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="tech-tag inline-block bg-cyan-600/20 text-cyan-300 px-2 py-1 rounded text-xs">网页元素分析</span>
+                                    <span class="tech-tag inline-block bg-cyan-600/20 text-cyan-300 px-2 py-1 rounded text-xs">selenium</span>
+                                    <span class="tech-tag inline-block bg-cyan-600/20 text-cyan-300 px-2 py-1 rounded text-xs">langchain</span>
+                                    <span class="tech-tag inline-block bg-cyan-600/20 text-cyan-300 px-2 py-1 rounded text-xs">文本分类</span>
+                                </div>
+                            </div>
+                            <div class="border-l-2 border-cyan-500 pl-4">
+                                <div class="text-sm text-gray-300 space-y-1">
+                                    <div>✓ 使用自动化工具爬取公司内部及外部数据库</div>
+                                    <div>✓ 对大量复杂文本数据进行整理、分类并结构化</div>
+                                    <div>✓ 构建正负样本数据库，辅助研发推荐系统</div>
+                                </div>
+                                <div class="mt-2 text-sm text-cyan-400">
+                                    <span class="font-semibold">核心成果：</span>完成了<strong>上千份</strong>多种类型简历（CV）的爬取、结构化与向量化。项目目前已在北美上线（OpenJobs AI）。
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Internship 2 -->
+                        <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
+                            <div class="flex items-start justify-between mb-3">
+                                <div>
+                                    <h4 class="text-lg font-bold text-white mb-1">中国电信分公司 政企信息化项目经理</h4>
+                                    <p class="text-sm text-gray-400">Enterprise Information Project Manager</p>
+                                </div>
+                            </div>
+                            <div class="border-l-2 border-gray-600 pl-4">
+                                <div class="text-sm text-gray-300 space-y-1">
+                                    <div>✓ 学习智能场景拓扑组网、云平台技术、云平台方案推广与部署</div>
+                                    <div>✓ 了解云计算基本概念和架构，运用天翼云方案</div>
+                                    <div>✓ 具备网络设备的安装和配置能力，能解决网络故障</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Courses -->
+                <div class="mb-8" id="courses-section">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="mr-2">📚</span>
+                        <span id="courses-title">进修课程</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Corporate Courses -->
+                        <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
+                            <h4 class="text-lg font-semibold text-cyan-400 mb-3" id="corporate-title">企业/训练营课程</h4>
+                            <div class="space-y-2 text-sm text-gray-300">
+                                <div>🏢 腾讯产品经理课程</div>
+                                <div>🏢 字节青训营 AI/后端</div>
+                                <div>🏢 腾讯游戏客户端开发课程</div>
+                                <div>🌐 openbuild</div>
+                                <div class="ml-4">  ⟐ 链上数据分析课程</div>
+                                <div class="ml-4">  ⟐ vibe coding课程</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Self-Study Courses -->
+                        <div class="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
+                            <h4 class="text-lg font-semibold text-cyan-400 mb-3" id="selfstudy-title">自学课程</h4>
+                            <div class="space-y-2 text-sm text-gray-300">
+                                <div>📖 MIT - missing semester</div>
+                                <div>📖 CS61A (UC Berkeley)</div>
+                                <div>📖 CSAPP (CMU)</div>
+                                <div>📖 南京大学操作系统</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education & Experience Section -->
+            <div class="mb-12" id="education-exp">
+                <h2 class="text-2xl font-bold text-cyan-400 mb-6 flex items-center">
+                    <span class="mr-3">🎓</span>
+                    <span id="edu-title">教育背景与核心课程</span>
+                </h2>
+                
+                <!-- Education Background -->
+                <div class="mb-8" id="education-bg-section">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="mr-2">🏫</span>
+                        <span id="edu-bg-title">教育背景</span>
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Undergraduate -->
+                        <div class="bg-gradient-to-br from-cyan-600/20 to-blue-600/20 rounded-xl p-6 border border-cyan-500/30">
+                            <div class="text-3xl mb-3">📜</div>
+                            <h4 class="text-lg font-bold text-cyan-400 mb-2">本科生</h4>
+                            <p class="text-white font-semibold mb-1">信息工程 (BEng in Information Engineering)</p>
+                            <p class="text-gray-300 text-sm mb-2">北京交通大学 (BJTU)</p>
+                            <p class="text-gray-400 text-xs">2020-2024</p>
+                        </div>
+                        
+                        <!-- Postgraduate -->
+                        <div class="bg-gradient-to-br from-blue-600/20 to-purple-600/20 rounded-xl p-6 border border-blue-500/30">
+                            <div class="text-3xl mb-3">🎓</div>
+                            <h4 class="text-lg font-bold text-blue-400 mb-2">硕士研究生</h4>
+                            <p class="text-white font-semibold mb-1">计算机科学 (MSc in Computer Science)</p>
+                            <p class="text-gray-300 text-sm mb-2">香港大学 (HKU)</p>
+                            <p class="text-gray-400 text-xs">2024-2025</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Core Courses -->
+                <div class="mb-8" id="core-courses-section">
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="mr-2">📖</span>
+                        <span id="core-courses-title">核心课程与成绩</span>
+                    </h3>
+                    
+                    <!-- BJTU Courses -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold text-cyan-400 mb-3">北京交通大学 (BJTU)</h4>
+                        <div class="bg-gray-800/50 rounded-xl overflow-hidden border border-gray-700">
+                            <div class="grid grid-cols-[2fr_1fr] bg-gray-700/50 text-sm p-3 font-semibold">
+                                <div>课程名称</div>
+                                <div class="text-right">成绩</div>
+                            </div>
+                            <div class="space-y-0">
+                                <div class="grid grid-cols-[2fr_1fr] p-3 border-b border-gray-700 text-sm hover:bg-cyan-500/10">
+                                    <div>信息安全理论基础</div>
+                                    <div class="text-right text-cyan-400 font-semibold">92</div>
+                                </div>
+                                <div class="grid grid-cols-[2fr_1fr] p-3 border-b border-gray-700 text-sm hover:bg-cyan-500/10">
+                                    <div>物联网与大数据</div>
+                                    <div class="text-right text-cyan-400 font-semibold">92</div>
+                                </div>
+                                <div class="grid grid-cols-[2fr_1fr] p-3 border-b border-gray-700 text-sm hover:bg-cyan-500/10">
+                                    <div>自然语言处理</div>
+                                    <div class="text-right text-cyan-400 font-semibold">89</div>
+                                </div>
+                                <div class="grid grid-cols-[2fr_1fr] p-3 border-b border-gray-700 text-sm hover:bg-cyan-500/10">
+                                    <div>数据处理与挖掘</div>
+                                    <div class="text-right text-cyan-400 font-semibold">89</div>
+                                </div>
+                                <div class="grid grid-cols-[2fr_1fr] p-3 border-b border-gray-700 text-sm hover:bg-cyan-500/10">
+                                    <div>计算机原理与接口技术</div>
+                                    <div class="text-right text-cyan-400 font-semibold">88</div>
+                                </div>
+                                <div class="grid grid-cols-[2fr_1fr] p-3 border-b border-gray-700 text-sm hover:bg-cyan-500/10">
+                                    <div>模式识别与机器学习</div>
+                                    <div class="text-right text-cyan-400 font-semibold">87</div>
+                                </div>
+                                <div class="grid grid-cols-[2fr_1fr] p-3 border-b border-gray-700 text-sm hover:bg-cyan-500/10">
+                                    <div>智能传感与信号检测</div>
+                                    <div class="text-right text-cyan-400 font-semibold">87</div>
+                                </div>
+                                <div class="grid grid-cols-[2fr_1fr] p-3 border-b border-gray-700 text-sm hover:bg-cyan-500/10">
+                                    <div>通信原理</div>
+                                    <div class="text-right text-cyan-400 font-semibold">85</div>
+                                </div>
+                                <div class="grid grid-cols-[2fr_1fr] p-3 text-sm hover:bg-cyan-500/10">
+                                    <div>数字图像处理</div>
+                                    <div class="text-right text-cyan-400 font-semibold">84</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- HKU Courses -->
+                    <div>
+                        <h4 class="text-lg font-semibold text-cyan-400 mb-3">香港大学 (HKU) - 硕士阶段</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">🔍</div>
+                                <div class="text-gray-300">Data Mining</div>
+                            </div>
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">🎬</div>
+                                <div class="text-gray-300">Multimedia technology</div>
+                            </div>
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">🎨</div>
+                                <div class="text-gray-300">Data Driven Animation</div>
+                            </div>
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">🔐</div>
+                                <div class="text-gray-300">Cyber Security</div>
+                            </div>
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">💰</div>
+                                <div class="text-gray-300">Banking in Web3.0</div>
+                            </div>
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">📊</div>
+                                <div class="text-gray-300">Big data management</div>
+                            </div>
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">🤖</div>
+                                <div class="text-gray-300">AIOT</div>
+                            </div>
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">🧠</div>
+                                <div class="text-gray-300">Computational intelligence and machine learning</div>
+                            </div>
+                            <div class="bg-gray-800/50 rounded-lg p-3 text-sm border border-gray-700 hover:border-cyan-500/50 transition-colors">
+                                <div class="text-lg mb-1">💡</div>
+                                <div class="text-gray-300">Deep Learning</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Tab -->
+        <section id="contact-tab" class="tab-content">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-cyan-400 mb-8" id="contact-title">联系方式</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Contact Card 1: Email -->
+                    <div class="bg-gray-800/50 rounded-xl p-6 shadow-lg card-hover border border-gray-700/50">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <h3 class="text-xl font-bold">邮箱</h3>
+                        </div>
+                        <p class="text-gray-300 mb-2" id="contact-email-1">1371312849@qq.com</p>
+                        <p class="text-gray-300" id="contact-email-2">leiwencheng@163.com</p>
+                    </div>
+
+                    <!-- Contact Card 2: Phone -->
+                    <div class="bg-gray-800/50 rounded-xl p-6 shadow-lg card-hover border border-gray-700/50">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <h3 class="text-xl font-bold">电话</h3>
+                        </div>
+                        <p class="text-gray-300 mb-2" id="contact-phone-1">(+86) 1817622815</p>
+                        <p class="text-gray-300" id="contact-phone-2">(+852) 59563887</p>
+                    </div>
+
+                    <!-- Contact Card 3: Education -->
+                    <div class="bg-gray-800/50 rounded-xl p-6 shadow-lg card-hover border border-gray-700/50">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                            <h3 class="text-xl font-bold" id="contact-education-title">教育背景</h3>
+                        </div>
+                        <p class="text-gray-300 mb-2" id="contact-education-1">BEng in Information Engineering</p>
+                        <p class="text-gray-400 text-sm mb-2" id="contact-education-1-school">北京交通大学 (BJTU)</p>
+                        <p class="text-gray-300 mb-2" id="contact-education-2">MSc in Computer Science</p>
+                        <p class="text-gray-400 text-sm" id="contact-education-2-school">香港大学 (HKU)</p>
+                    </div>
+
+                    <!-- Contact Card 4: Location -->
+                    <div class="bg-gray-800/50 rounded-xl p-6 shadow-lg card-hover border border-gray-700/50">
+                        <div class="flex items-center mb-4">
+                            <svg class="w-8 h-8 text-cyan-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <h3 class="text-xl font-bold" id="contact-location-title">所在地</h3>
+                        </div>
+                        <p class="text-gray-300 mb-2">中国 | Hong Kong</p>
+                        <p class="text-gray-400 text-sm">Available for opportunities globally</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-gray-400">
+                <span id="footer-text">© 2024 Leiwencheng. 用技术创造价值。</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>

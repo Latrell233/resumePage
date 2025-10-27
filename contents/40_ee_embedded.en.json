@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Linux and Docker-based Smart Home IoT Information System",
+    "time": "2024.06 - 2024.12",
+    "techStack": ["Linux", "Docker", "STM32", "LoRa", "MQTT", "Python", "Node-RED", "HomeAssistant"],
+    "role": "Designed and implemented a **Linux and Docker**-based smart home IoT system, achieving device data collection, remote monitoring, intelligent control, and automated scenario management.",
+    "achievement": "**Key Highlights**:\n- **Efficient Containerization**: Used Docker Compose to manage HomeAssistant, Mosquitto, and other services for efficient operation and portability\n- **Multi-protocol Support**: Successfully integrated MQTT, LoRa, and other communication protocols for bidirectional real-time communication between devices and platform\n- **Low Power Design**: Optimized STM32 power management and utilized LoRa technology for low-power wide-area network transmission\n\n**Project Results**: System tested in home environment with data collection accuracy **over 99%** and remote control response time **under 1 second**"
+  },
+  {
+    "title": "Embedded Linux-based Secure Network Voice Communication System (LANChat)",
+    "time": "2023.09 - 2023.11",
+    "techStack": ["Linux", "Python", "Socket Communication", "Digital Encryption", "Voice Processing"],
+    "role": "Designed and implemented voice signal collection, compression encoding, and digital encryption functions, building a secure network voice communication system.",
+    "achievement": "**Key Results**:\n- Reduced system latency to **under 50ms**\n- Achieved voice data restoration rate of **95%**\n- Implemented end-to-end encrypted communication ensuring voice data security"
+  },
+  {
+    "title": "FPGA-based Signal Generator Design",
+    "time": "2023.09 - 2023.11",
+    "techStack": ["FPGA", "Verilog", "DDS Technology", "Signal Processing"],
+    "role": "Designed signal generator modules, implemented frequency and amplitude control, building a stable signal generation system.",
+    "achievement": "**Key Results**:\n- Significantly improved system stability and reliability\n- Achieved precise frequency and amplitude control\n- Supported multiple waveform outputs meeting different application scenario requirements"
+  },
+  {
+    "title": "Mobile Radiation Source Identification and Localization Technology Research",
+    "time": "2021.07 - 2021.12",
+    "techStack": ["Matlab", "HFSS", "Spatial Spectrum Estimation", "Adaptive Filtering", "Phased Array Antenna"],
+    "role": "Improved adaptive filtering algorithms and designed phased array antennas, researching mobile radiation source identification and localization technology.",
+    "achievement": "**Key Results**:\n- Provided effective solutions for radiation measurement in mobile states\n- Significantly improved radiation source localization accuracy and real-time performance\n- Provided technical support for mobile communication and radar systems"
+  },
+  {
+    "title": "Laser Eavesdropper Design",
+    "time": "2023.03 - 2023.06",
+    "techStack": ["Photoresistor", "Operational Amplifier", "Filter Circuit", "Signal Processing"],
+    "role": "Designed signal processing framework, optimized filter circuits, building a high-precision laser eavesdropping system.",
+    "achievement": "**Key Results**:\n- Implemented high signal-to-noise ratio, strong anti-interference laser eavesdropper\n- Optimized signal processing algorithms, improved detection accuracy\n- System has good environmental adaptability and stability"
+  }
+]

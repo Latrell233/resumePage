@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Automated Content Production and Multi-Platform Publishing Workflow",
+    "time": "2024.01 - 2024.03",
+    "techStack": ["LLM", "Gemini DeepResearch", "MD2CARD", "API Integration", "CSS Template Engine"],
+    "role": "Independently designed an LLM-based automated workflow, achieving full-chain intelligence from topic research to multi-platform distribution.",
+    "achievement": "Reduced content production cycle for long articles/image-text notes to **10 minutes**.\n\n**Technical Implementation**:\n- Integrated Gemini DeepResearch, MD2CARD, and multi-platform APIs for unstructured data parsing, cross-format conversion, and adaptive publishing\n- Developed dynamic CSS template engine with AI aesthetic algorithms for adaptive image-text rendering\n- Built platform feature analysis module for automatic optimization of publishing time, tag systems, and title generation strategies"
+  },
+  {
+    "title": "Random Forest Algorithm Design and Validation for Train Operation Traction Brake Faults",
+    "time": "2023.09 - 2023.11",
+    "techStack": ["Python", "scikit-learn", "Random Forest", "SVM", "Machine Learning"],
+    "role": "Designed resampling logic, feature extraction, and SVM algorithm parameter adjustment methods for high-dimensional data. Developed and validated random forest algorithms for train operation traction brake faults, comparing multiple machine learning models.",
+    "achievement": "**Key Results**:\n- Improved fault recognition accuracy by **20%**, achieving maximum classification accuracy of **96.12%**\n- Results published in 'Railway Technical Standards (Chinese-English) 2024 Issue 7'"
+  },
+  {
+    "title": "License Plate Detection and Character Segmentation System Development",
+    "time": "2023.03 - 2023.07",
+    "techStack": ["Python", "OpenCV", "Image Processing", "OCR"],
+    "role": "Designed efficient license plate image preprocessing algorithms (grayscale, binarization, denoising, morphological processing) to enhance visual features. Researched and implemented precise license plate localization algorithms based on color features, using color threshold segmentation to solve complex background localization problems.",
+    "achievement": "**Key Results**:\n- Significantly improved license plate localization success rate to **100%**\n- Successfully achieved character segmentation for all images with overall success rate of **99.11%**\n- Completed recognition module design, model training, and optimization using open-source OCR tools"
+  },
+  {
+    "title": "Huawei Ascend AI Image and Natural Language Processing Practice",
+    "time": "2023.07 - 2023.09",
+    "techStack": ["MindSpore", "AlexNet", "CNN", "Transformer", "Deep Learning"],
+    "role": "Independently reproduced deep learning tasks including image classification and natural language processing projects.",
+    "achievement": "**Completed Projects**:\n- MNIST flower classification\n- GoogleNet object recognition\n- Machine translation tasks"
+  }
+]

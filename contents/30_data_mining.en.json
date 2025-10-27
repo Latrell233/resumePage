@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Cross-border E-commerce User Behavior Analysis and Purchase Prediction",
+    "time": "2025.07 - 2025.09",
+    "techStack": ["Python", "Data Analysis", "Machine Learning", "Markov Transition Matrix", "EDA"],
+    "role": "For million-level e-commerce behavior data, predicted the top 30 products that new users might purchase next. Through deep exploratory data analysis (EDA), comprehensively understood user behavior, product characteristics, and price sensitivity.",
+    "achievement": "**Key Results**:\n- Identified four core user groups and multiple key behavior patterns (such as strong internal conversion, low store loyalty)\n- Quantified conversion probabilities between categories through **Markov Transition Matrix**\n- Generated multi-dimensional features including user price preferences and sequence patterns, formulated differentiated recommendation strategies\n- Provided precise user behavior prediction and personalized recommendation solutions for e-commerce platforms"
+  },
+  {
+    "title": "On-chain Data Analysis Based on Dune",
+    "time": "2024.08 - 2024.10",
+    "techStack": ["Dune Analytics", "SQL", "Blockchain Data Analysis", "Ethereum", "Layer2"],
+    "role": "Independently completed comparative analysis of on-chain data between Ethereum mainnet and mainstream Layer2 chains, quantifying the correlation between L2 transaction volume and mainnet Gas fees.",
+    "achievement": "**Value Contribution**:\n- Revealed deep binding relationships and dependency status of L2 economic models\n- Provided data perspectives and decision-making basis for evaluating Layer2 ecosystem development and its value backflow effects to Ethereum\n- Built a complete on-chain data analysis framework, providing data support for blockchain projects"
+  },
+  {
+    "title": "Dynamic Web Information Collection and Weibo Hotspot Analysis System",
+    "time": "2023.03 - 2023.07",
+    "techStack": ["Python", "webdriver", "selenium", "MySQL", "NLP", "Sentiment Analysis"],
+    "role": "Analyzed dynamic web page element structures, designed Python-based automated tools for data crawling. Designed and built project database, responsible for data management and maintenance.",
+    "achievement": "**Key Results**:\n- Applied **data science, natural language processing, and sentiment analysis techniques** for data mining and analysis\n- Built a complete knowledge graph crawler system\n- Implemented automated collection and analysis of Weibo hotspot information, providing technical support for public opinion monitoring"
+  }
+]

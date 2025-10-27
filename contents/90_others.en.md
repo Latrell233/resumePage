@@ -2,7 +2,7 @@
 
 ## Internship Experience
 
-### FanerKang AI R&D Intern
+### OpenJobs AI R&D Intern
 * **Time**: 2024/05 - 2024/06
 * **Tech Stack**: Web element analysis, selenium, langchain text classification processing
 * **Key Responsibilities**: 

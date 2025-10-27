@@ -2,7 +2,7 @@
 
 ## 实习经历 (Internship Experience)
 
-### 凡尔康 AI研发实习生 (AI R&D Intern)
+### OpenJobs AI研发实习生 (AI R&D Intern)
 * **时间**: 2024/05 - 2024/06
 * **技术栈**: 网页元素分析、selenium、langchain文本分类处理
 * **主要职责**: 

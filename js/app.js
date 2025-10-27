@@ -93,11 +93,37 @@ const contentMapping = [
 const langTexts = {
     zh: {
         switchButton: 'English',
-        footer: '© 2024 Leiwencheng. 用技术创造价值。'
+        footer: '© 2024 Leiwencheng. 用技术创造价值。',
+        contact: {
+            title: '联系方式',
+            email: '邮箱',
+            phone: '电话',
+            education: '教育背景',
+            location: '所在地',
+            locationText: '中国 | Hong Kong',
+            availability: '全球可用',
+            social: '社交网络',
+            wechat: '微信',
+            wechatHint: '点击查看二维码',
+            wechatModalTitle: '添加微信'
+        }
     },
     en: {
         switchButton: '中文',
-        footer: '© 2024 Leiwencheng. Creating Value with Technology.'
+        footer: '© 2024 Leiwencheng. Creating Value with Technology.',
+        contact: {
+            title: 'Contact Information',
+            email: 'Email',
+            phone: 'Phone',
+            education: 'Education',
+            location: 'Location',
+            locationText: 'China | Hong Kong',
+            availability: 'Available for opportunities globally',
+            social: 'Social Networks',
+            wechat: 'WeChat',
+            wechatHint: 'Click to view QR code',
+            wechatModalTitle: 'Add WeChat'
+        }
     }
 };
 
@@ -283,6 +309,42 @@ function updateLanguageUI() {
     if (footerText) {
         footerText.textContent = langTexts[currentLang].footer;
     }
+    
+    // 更新联系方式页面的文本
+    updateContactTabTexts();
+}
+
+/**
+ * 更新联系方式页面的文本
+ */
+function updateContactTabTexts() {
+    const contactTitle = document.getElementById('contact-title');
+    const contactEmailTitle = document.getElementById('contact-email-title');
+    const contactPhoneTitle = document.getElementById('contact-phone-title');
+    const contactEducationTitle = document.getElementById('contact-education-title');
+    const contactLocationTitle = document.getElementById('contact-location-title');
+    const contactLocationText = document.getElementById('contact-location-text');
+    const contactAvailability = document.getElementById('contact-availability');
+    const socialNetworksTitle = document.getElementById('social-networks-title');
+    const wechatTitle = document.getElementById('wechat-title');
+    const wechatHint = document.getElementById('wechat-hint');
+    const wechatModalTitle = document.getElementById('wechat-modal-title');
+    const copyWechatButton = document.getElementById('copy-wechat-button');
+    
+    const texts = langTexts[currentLang].contact;
+    
+    if (contactTitle) contactTitle.textContent = texts.title;
+    if (contactEmailTitle) contactEmailTitle.textContent = texts.email;
+    if (contactPhoneTitle) contactPhoneTitle.textContent = texts.phone;
+    if (contactEducationTitle) contactEducationTitle.textContent = texts.education;
+    if (contactLocationTitle) contactLocationTitle.textContent = texts.location;
+    if (contactLocationText) contactLocationText.textContent = texts.locationText;
+    if (contactAvailability) contactAvailability.textContent = texts.availability;
+    if (socialNetworksTitle) socialNetworksTitle.textContent = texts.social;
+    if (wechatTitle) wechatTitle.textContent = texts.wechat;
+    if (wechatHint) wechatHint.textContent = texts.wechatHint;
+    if (wechatModalTitle) wechatModalTitle.textContent = texts.wechatModalTitle;
+    if (copyWechatButton) copyWechatButton.textContent = currentLang === 'zh' ? '复制微信号' : 'Copy WeChat ID';
 }
 
 /**

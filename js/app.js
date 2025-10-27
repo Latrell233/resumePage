@@ -655,10 +655,28 @@ async function init() {
         // 初始化侧边栏
         initSidebar();
         
+        // 初始化滚动进度条
+        initScrollProgress();
+        
         console.log('Website initialized successfully');
     } catch (error) {
         console.error('Failed to initialize website:', error);
     }
+}
+
+/**
+ * 初始化滚动进度条
+ */
+function initScrollProgress() {
+    const scrollProgress = document.getElementById('scroll-progress');
+    if (!scrollProgress) return;
+    
+    window.addEventListener('scroll', () => {
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = window.scrollY;
+        const progress = (scrolled / scrollHeight) * 100;
+        scrollProgress.style.width = progress + '%';
+    });
 }
 
 /**

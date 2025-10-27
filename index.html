@@ -39,34 +39,21 @@
     
     <!-- Custom Styles -->
     <style>
-        /* 夜间模式配色 */
+        /* 配色方案 */
         :root {
-            --color-1: #072a46;
-            --color-2: #0f63a3;
-            --color-3: #2d99eb;
-            --color-4: #8ac6f4;
-            --text-primary: #ffffff;
-            --text-secondary: #8ac6f4;
-            --text-tertiary: #2d99eb;
-            --accent-glow: rgba(45, 153, 235, 0.3);
-        }
-        
-        /* 日间模式配色 */
-        [data-theme="light"] {
-            --color-1: #bdd2e5;
-            --color-2: #e5bdd2;
-            --color-3: #d2e5bd;
-            --color-4: #ffffff;
-            --color-5: #ffffff;
-            --text-primary: #072a46;
-            --text-secondary: #0f63a3;
-            --text-tertiary: #2d99eb;
-            --accent-glow: rgba(138, 198, 244, 0.3);
+            --color-bg-main: #0a0a0f;
+            --color-bg-card: #121212;
+            --color-accent: #06b6d4;
+            --color-accent-light: #67e8f9;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #a1a1aa;
+            --color-border: rgba(6, 182, 212, 0.3);
+            --accent-glow: rgba(6, 182, 212, 0.2);
         }
         
         body {
-            background: var(--color-1);
-            color: var(--text-primary);
+            background: var(--color-bg-main);
+            color: var(--color-text-primary);
             font-family: 'Inter', sans-serif;
             transition: background-color 0.3s ease, color 0.3s ease;
         }
@@ -100,31 +87,49 @@
             transform: translateY(-6px);
             box-shadow: 
                 0 0 30px var(--accent-glow),
-                0 0 60px rgba(45, 153, 235, 0.1),
-                0 0 0 1px var(--color-3);
-            border-color: var(--color-3);
+                0 0 60px rgba(6, 182, 212, 0.1),
+                0 0 0 1px var(--color-accent);
+            border-color: var(--color-accent);
         }
         .gradient-text {
-            background: linear-gradient(135deg, var(--color-3), var(--color-4));
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             filter: brightness(1.2);
+            animation: shimmer 3s ease-in-out infinite;
         }
+        
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1.2); }
+            50% { filter: brightness(1.4); }
+        }
+        
         .tech-tag {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.75rem;
         }
         .tech-tag:hover {
-            background-color: var(--color-2);
+            background-color: var(--color-accent);
             box-shadow: 0 0 15px var(--accent-glow);
             transform: scale(1.08);
         }
         .project-title {
-            color: var(--text-primary);
-            -webkit-text-fill-color: var(--text-primary);
+            color: var(--color-text-primary);
+            -webkit-text-fill-color: var(--color-text-primary);
             font-weight: 600;
+        }
+        
+        /* 滚动进度条 */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+            z-index: 9999;
+            transition: width 0.1s ease;
         }
         .tab-content {
             display: none;
@@ -151,32 +156,28 @@
             width: 100%;
         }
         .tab-button.active {
-            color: var(--color-3);
+            color: var(--color-accent);
         }
         
         /* 霓虹发光效果 */
         .neon-glow {
             text-shadow: 
-                0 0 5px var(--color-3),
-                0 0 10px var(--color-3),
-                0 0 15px var(--color-4);
+                0 0 5px var(--color-accent),
+                0 0 10px var(--color-accent),
+                0 0 15px var(--color-accent-light);
         }
         
         /* 代码风格的边框 */
         .code-border {
-            border: 1px solid var(--color-3);
-            box-shadow: 
-                inset 0 0 20px var(--accent-glow),
-                0 0 30px var(--accent-glow);
+            border: 1px solid var(--color-border);
+            background: var(--color-bg-card);
         }
         
         /* 技能进度条的霓虹效果 */
         .skill-bar {
             background: linear-gradient(90deg, 
-                transparent, 
-                var(--color-2), 
-                var(--color-3),
-                var(--color-4)
+                var(--color-accent), 
+                var(--color-accent-light)
             );
             box-shadow: 0 0 10px var(--accent-glow);
         }
@@ -194,7 +195,7 @@
             background: transparent;
         }
         .sidebar::-webkit-scrollbar-thumb {
-            background: var(--color-3);
+            background: var(--color-accent);
             border-radius: 3px;
             box-shadow: 0 0 10px var(--accent-glow);
         }
@@ -210,19 +211,19 @@
             transform: translateY(-50%);
             width: 0;
             height: 100%;
-            background: var(--color-2);
+            background: var(--color-accent);
             transition: width 0.3s ease;
         }
         .sidebar-link:hover {
-            color: var(--color-3);
+            color: var(--color-accent);
             transform: translateX(6px);
         }
         .sidebar-link:hover::before {
             width: 3px;
         }
         .sidebar-link.active {
-            color: var(--color-3);
-            border-left: 2px solid var(--color-3);
+            color: var(--color-accent);
+            border-left: 2px solid var(--color-accent);
             text-shadow: 0 0 10px var(--accent-glow);
         }
         @media (max-width: 1024px) {
@@ -233,12 +234,15 @@
     </style>
 </head>
 <body class="font-sans min-h-screen">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress" style="width: 0%;"></div>
+    
     <!-- Header with Navigation -->
-    <header class="sticky top-0 z-50 backdrop-blur-sm border-b" style="background: var(--color-1); border-color: var(--color-3);">
+    <header class="sticky top-0 z-50 backdrop-blur-sm border-b" style="background: var(--color-bg-card); border-color: var(--color-border);">
         <div class="max-w-6xl mx-auto px-6 py-4">
             <div class="flex justify-between items-center">
                 <h1 class="text-2xl font-bold gradient-text">Leiwencheng</h1>
-                <button id="lang-switch" class="px-4 py-2 rounded-lg transition-all duration-200 font-medium code-border hover:neon-glow" style="background: var(--color-2); border: 1px solid var(--color-3); color: var(--text-primary);">
+                <button id="lang-switch" class="px-4 py-2 rounded-lg transition-all duration-200 font-medium code-border hover:neon-glow" style="background: var(--color-bg-card); border: 1px solid var(--color-border); color: var(--color-text-primary);">
                     <span id="lang-text">English</span>
                 </button>
             </div>
@@ -246,7 +250,7 @@
     </header>
 
     <!-- Tab Navigation -->
-    <nav class="sticky top-[73px] z-40 backdrop-blur-sm border-b" style="background: var(--color-1); border-color: var(--color-3);">
+    <nav class="sticky top-[73px] z-40 backdrop-blur-sm border-b" style="background: var(--color-bg-card); border-color: var(--color-border);">
         <div class="max-w-6xl mx-auto px-6">
             <div class="flex space-x-1" id="tab-navigation">
                 <button class="tab-button active px-6 py-3 text-sm font-medium text-gray-300 hover:text-cyan-400" data-tab="landing">

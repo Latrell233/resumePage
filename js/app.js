@@ -102,10 +102,7 @@ const langTexts = {
             location: '所在地',
             locationText: '中国 | Hong Kong',
             availability: '全球可用',
-            social: '社交网络',
-            wechat: '微信',
-            wechatHint: '点击查看二维码',
-            wechatModalTitle: '添加微信'
+            social: '社交网络'
         }
     },
     en: {
@@ -119,10 +116,7 @@ const langTexts = {
             location: 'Location',
             locationText: 'China | Hong Kong',
             availability: 'Available for opportunities globally',
-            social: 'Social Networks',
-            wechat: 'WeChat',
-            wechatHint: 'Click to view QR code',
-            wechatModalTitle: 'Add WeChat'
+            social: 'Social Networks'
         }
     }
 };
@@ -156,7 +150,7 @@ function renderProjectCard(projectData) {
                     <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
                     </svg>
-                    技术栈
+                    ${currentLang === 'zh' ? '技术栈' : 'Tech Stack'}
                 </h4>
                 <div class="flex flex-wrap">
                     ${techStackHtml}
@@ -168,7 +162,7 @@ function renderProjectCard(projectData) {
                             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
                             </svg>
-                            项目职责
+                            ${currentLang === 'zh' ? '项目职责' : 'Role & Responsibilities'}
                         </h4>
                 <div class="text-sm leading-relaxed" style="color: #a1a1aa;">
                     ${roleHtml}
@@ -180,7 +174,7 @@ function renderProjectCard(projectData) {
                             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                             </svg>
-                            核心成果
+                            ${currentLang === 'zh' ? '核心成果' : 'Key Achievements'}
                         </h4>
                 <div class="text-sm leading-relaxed" style="color: #a1a1aa;">
                     ${achievementHtml}
@@ -326,10 +320,6 @@ function updateContactTabTexts() {
     const contactLocationText = document.getElementById('contact-location-text');
     const contactAvailability = document.getElementById('contact-availability');
     const socialNetworksTitle = document.getElementById('social-networks-title');
-    const wechatTitle = document.getElementById('wechat-title');
-    const wechatHint = document.getElementById('wechat-hint');
-    const wechatModalTitle = document.getElementById('wechat-modal-title');
-    const copyWechatButton = document.getElementById('copy-wechat-button');
     
     const texts = langTexts[currentLang].contact;
     
@@ -341,10 +331,6 @@ function updateContactTabTexts() {
     if (contactLocationText) contactLocationText.textContent = texts.locationText;
     if (contactAvailability) contactAvailability.textContent = texts.availability;
     if (socialNetworksTitle) socialNetworksTitle.textContent = texts.social;
-    if (wechatTitle) wechatTitle.textContent = texts.wechat;
-    if (wechatHint) wechatHint.textContent = texts.wechatHint;
-    if (wechatModalTitle) wechatModalTitle.textContent = texts.wechatModalTitle;
-    if (copyWechatButton) copyWechatButton.textContent = currentLang === 'zh' ? '复制微信号' : 'Copy WeChat ID';
 }
 
 /**
@@ -506,6 +492,7 @@ function updatePersonalContent() {
             english: '熟练（雅思7.0，CET6 536）',
             japanese: '简单沟通',
             visionText: '热爱AI行业及技术，热爱创造事物的过程，希望创造有价值的互联网产品，将前沿科学技术真正地用到社会实处。',
+            heroDescription: '热爱AI行业及技术，热爱创造事物的过程，希望创造有价值的互联网产品，将前沿科学技术真正地用到社会实处。',
             others: '实习、课程与其他成就',
             internship: '实习经历',
             courses: '进修课程',
@@ -534,6 +521,7 @@ function updatePersonalContent() {
             english: 'Fluent (IELTS 7.0, CET-6 536)',
             japanese: 'Basic Communication',
             visionText: 'Passionate about the AI industry and technology, loves the process of creation, aspiring to develop valuable internet products and apply cutting-edge scientific technology for practical social impact.',
+            heroDescription: 'Passionate about AI industry and technology, loves the process of creating things. Aims to create valuable internet products and apply cutting-edge scientific technology to real-world social applications.',
             others: 'Internships, Courses & Others',
             internship: 'Internship Experience',
             courses: 'Coursework & Training',
@@ -549,6 +537,7 @@ function updatePersonalContent() {
     
     // 更新各个元素
     const elements = {
+        'hero-description': texts.heroDescription,
         'programming-title': texts.programming,
         'programming-proficient-label': texts.proficient,
         'programming-skilled-label': texts.skilled,
@@ -776,45 +765,6 @@ document.addEventListener('DOMContentLoaded', function() {
     init();
 });
 
-// 微信二维码弹窗功能
-function showWeChatQR() {
-    const modal = document.getElementById('wechat-modal');
-    if (modal) {
-        modal.classList.remove('hidden');
-    }
-}
-
-function closeWeChatQR() {
-    const modal = document.getElementById('wechat-modal');
-    if (modal) {
-        modal.classList.add('hidden');
-    }
-}
-
-function copyWeChatID() {
-    const wechatID = 'Latrell233';
-    navigator.clipboard.writeText(wechatID).then(() => {
-        alert('微信号已复制到剪贴板！');
-    }).catch(err => {
-        console.error('复制失败:', err);
-        // 备用方案
-        const textarea = document.createElement('textarea');
-        textarea.value = wechatID;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        alert('微信号已复制到剪贴板！');
-    });
-}
-
-// 点击弹窗外部关闭
-document.addEventListener('click', (e) => {
-    const modal = document.getElementById('wechat-modal');
-    if (modal && e.target === modal) {
-        closeWeChatQR();
-    }
-});
 
 // 打字机效果
 function typeWriter(element, text, speed = 100) {
@@ -845,8 +795,5 @@ window.ResumeApp = {
     toggleLanguage,
     loadContent,
     renderProjectCard,
-    currentLang: () => currentLang,
-    showWeChatQR,
-    closeWeChatQR,
-    copyWeChatID
+    currentLang: () => currentLang
 };

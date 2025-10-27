@@ -714,11 +714,77 @@ document.addEventListener('DOMContentLoaded', function() {
     init();
 });
 
+// 微信二维码弹窗功能
+function showWeChatQR() {
+    const modal = document.getElementById('wechat-modal');
+    if (modal) {
+        modal.classList.remove('hidden');
+    }
+}
+
+function closeWeChatQR() {
+    const modal = document.getElementById('wechat-modal');
+    if (modal) {
+        modal.classList.add('hidden');
+    }
+}
+
+function copyWeChatID() {
+    const wechatID = 'Latrell233';
+    navigator.clipboard.writeText(wechatID).then(() => {
+        alert('微信号已复制到剪贴板！');
+    }).catch(err => {
+        console.error('复制失败:', err);
+        // 备用方案
+        const textarea = document.createElement('textarea');
+        textarea.value = wechatID;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert('微信号已复制到剪贴板！');
+    });
+}
+
+// 点击弹窗外部关闭
+document.addEventListener('click', (e) => {
+    const modal = document.getElementById('wechat-modal');
+    if (modal && e.target === modal) {
+        closeWeChatQR();
+    }
+});
+
+// 打字机效果
+function typeWriter(element, text, speed = 100) {
+    let i = 0;
+    element.textContent = '';
+    function typing() {
+        if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        }
+    }
+    typing();
+}
+
+// 在加载完成后添加打字机效果
+window.addEventListener('load', () => {
+    const gradientText = document.querySelector('.gradient-text');
+    if (gradientText) {
+        const text = gradientText.textContent;
+        typeWriter(gradientText, text, 80);
+    }
+});
+
 // 导出函数供调试使用
 window.ResumeApp = {
     init,
     toggleLanguage,
     loadContent,
     renderProjectCard,
-    currentLang: () => currentLang
+    currentLang: () => currentLang,
+    showWeChatQR,
+    closeWeChatQR,
+    copyWeChatID
 };

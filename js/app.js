@@ -115,18 +115,18 @@ function renderProjectCard(projectData) {
     
     // 生成技术栈标签
     const techStackHtml = techStack.map(tech => 
-        `<span class="tech-tag inline-block px-3 py-1 rounded-md text-xs font-medium mr-2 mb-2 border" style="background: rgba(0, 0, 0, 0.5); color: #00FFFF; border: 1px solid rgba(0, 255, 255, 0.3); font-family: 'JetBrains Mono', monospace;">${tech}</span>`
+        `<span class="tech-tag inline-block px-3 py-1 rounded-md text-xs font-medium mr-2 mb-2 border code-border" style="background: var(--color-2); color: var(--color-4); border: 1px solid var(--color-3); font-family: 'JetBrains Mono', monospace;">${tech}</span>`
     ).join('');
     
             return `
-                <div class="bg-black rounded-xl p-6 shadow-lg card-hover mb-6 border" style="border: 1px solid rgba(0, 255, 255, 0.2); box-shadow: 0 0 30px rgba(0, 255, 255, 0.05);">
+                <div class="rounded-xl p-6 shadow-lg card-hover mb-6 code-border" style="background: var(--color-2); border: 1px solid var(--color-3);">
                     <div class="flex justify-between items-start mb-4">
-                        <h3 class="project-title text-xl font-bold pr-4">${title}</h3>
-                        <span class="text-sm text-gray-400 bg-black px-3 py-1 rounded-full whitespace-nowrap border" style="border: 1px solid rgba(0, 255, 255, 0.3);">${time}</span>
+                        <h3 class="project-title text-xl font-bold pr-4" style="color: var(--text-primary);">${title}</h3>
+                        <span class="text-sm px-3 py-1 rounded-full whitespace-nowrap code-border" style="background: var(--color-1); color: var(--text-secondary); border: 1px solid var(--color-3);">${time}</span>
                     </div>
 
                     <div class="mb-4">
-                        <h4 class="text-sm font-semibold mb-3 flex items-center" style="color: #00FFFF;">
+                        <h4 class="text-sm font-semibold mb-3 flex items-center" style="color: var(--color-4);">
                     <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
                     </svg>
@@ -138,25 +138,25 @@ function renderProjectCard(projectData) {
             </div>
             
                     <div class="mb-4">
-                        <h4 class="text-sm font-semibold mb-3 flex items-center" style="color: #00FFFF;">
+                        <h4 class="text-sm font-semibold mb-3 flex items-center" style="color: var(--color-4);">
                             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
                             </svg>
                             项目职责
                         </h4>
-                <div class="text-gray-300 text-sm leading-relaxed">
+                <div class="text-sm leading-relaxed" style="color: var(--text-secondary);">
                     ${roleHtml}
                 </div>
             </div>
             
                     <div>
-                        <h4 class="text-sm font-semibold mb-3 flex items-center" style="color: #00FFFF;">
+                        <h4 class="text-sm font-semibold mb-3 flex items-center" style="color: var(--color-4);">
                             <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
                             </svg>
                             核心成果
                         </h4>
-                <div class="text-gray-300 text-sm leading-relaxed">
+                <div class="text-sm leading-relaxed" style="color: var(--text-secondary);">
                     ${achievementHtml}
                 </div>
             </div>
@@ -372,12 +372,12 @@ function renderFeaturedProjects(projects) {
     if (!container) return;
     
     container.innerHTML = projects.map(project => `
-        <div class="bg-black rounded-xl p-6 shadow-lg card-hover border" style="border: 1px solid rgba(0, 255, 255, 0.2); box-shadow: 0 0 30px rgba(0, 255, 255, 0.05);">
-            <h4 class="text-lg font-bold mb-3 project-title">${project.title}</h4>
-            <p class="text-sm mb-3" style="color: #666;">${project.time}</p>
+        <div class="rounded-xl p-6 shadow-lg card-hover code-border" style="background: var(--color-2); border: 1px solid var(--color-3);">
+            <h4 class="text-lg font-bold mb-3 project-title" style="color: var(--text-primary);">${project.title}</h4>
+            <p class="text-sm mb-3" style="color: var(--text-secondary);">${project.time}</p>
             <div class="flex flex-wrap gap-2">
                 ${project.techStack.map(tech => 
-                    `<span class="tech-tag inline-block px-2 py-1 rounded-md text-xs border" style="background: rgba(0, 0, 0, 0.5); color: #00FFFF; border: 1px solid rgba(0, 255, 255, 0.3); font-family: 'JetBrains Mono', monospace;">${tech}</span>`
+                    `<span class="tech-tag inline-block px-2 py-1 rounded-md text-xs code-border" style="background: var(--color-1); color: var(--color-4); border: 1px solid var(--color-3); font-family: 'JetBrains Mono', monospace;">${tech}</span>`
                 ).join('')}
             </div>
         </div>
@@ -408,12 +408,12 @@ function renderSkills(skills) {
     if (!container) return;
     
     container.innerHTML = skills.map(skill => `
-        <div class="bg-black rounded-lg p-4 border code-border" style="border: 1px solid rgba(0, 255, 255, 0.2);">
+        <div class="rounded-lg p-4 code-border" style="background: var(--color-2); border: 1px solid var(--color-3);">
             <div class="flex justify-between mb-2">
-                <span class="text-sm font-medium" style="color: #00FFFF; font-family: 'JetBrains Mono', monospace;">${skill.name}</span>
-                <span class="text-xs" style="color: #888;">${skill.level}%</span>
+                <span class="text-sm font-medium" style="color: var(--color-4); font-family: 'JetBrains Mono', monospace;">${skill.name}</span>
+                <span class="text-xs" style="color: var(--text-secondary);">${skill.level}%</span>
             </div>
-            <div class="w-full bg-black rounded-full h-2 border" style="border: 1px solid rgba(0, 255, 255, 0.3);">
+            <div class="w-full rounded-full h-2 code-border" style="background: var(--color-1); border: 1px solid var(--color-3);">
                 <div class="skill-bar h-2 rounded-full" style="width: ${skill.level}%;"></div>
             </div>
         </div>

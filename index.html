@@ -39,15 +39,36 @@
     
     <!-- Custom Styles -->
     <style>
+        /* 夜间模式配色 */
         :root {
-            --neon-cyan: #00FFFF;
-            --neon-cyan-soft: #00BCD4;
-            --neon-purple: #B388FF;
+            --color-1: #072a46;
+            --color-2: #0f63a3;
+            --color-3: #2d99eb;
+            --color-4: #8ac6f4;
+            --text-primary: #ffffff;
+            --text-secondary: #8ac6f4;
+            --text-tertiary: #2d99eb;
+            --accent-glow: rgba(45, 153, 235, 0.3);
+        }
+        
+        /* 日间模式配色 */
+        [data-theme="light"] {
+            --color-1: #bdd2e5;
+            --color-2: #e5bdd2;
+            --color-3: #d2e5bd;
+            --color-4: #ffffff;
+            --color-5: #ffffff;
+            --text-primary: #072a46;
+            --text-secondary: #0f63a3;
+            --text-tertiary: #2d99eb;
+            --accent-glow: rgba(138, 198, 244, 0.3);
         }
         
         body {
-            background: #000000;
+            background: var(--color-1);
+            color: var(--text-primary);
             font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
         
         /* 添加微弱的噪点纹理 */
@@ -63,6 +84,7 @@
             background-size: 100px 100px;
             pointer-events: none;
             z-index: 0;
+            opacity: 0.5;
         }
         
         /* 主页内容在纹理之上 */
@@ -77,13 +99,13 @@
         .card-hover:hover {
             transform: translateY(-6px);
             box-shadow: 
-                0 0 30px rgba(0, 255, 255, 0.2),
-                0 0 60px rgba(0, 255, 255, 0.1),
-                0 0 0 1px rgba(0, 255, 255, 0.3);
-            border-color: rgba(0, 255, 255, 0.5);
+                0 0 30px var(--accent-glow),
+                0 0 60px rgba(45, 153, 235, 0.1),
+                0 0 0 1px var(--color-3);
+            border-color: var(--color-3);
         }
         .gradient-text {
-            background: linear-gradient(135deg, #00FFFF, #B388FF);
+            background: linear-gradient(135deg, var(--color-3), var(--color-4));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -95,15 +117,14 @@
             font-size: 0.75rem;
         }
         .tech-tag:hover {
-            background-color: rgba(0, 255, 255, 0.2);
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+            background-color: var(--color-2);
+            box-shadow: 0 0 15px var(--accent-glow);
             transform: scale(1.08);
         }
         .project-title {
-            background: linear-gradient(135deg, #ffffff, #cccccc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            color: var(--text-primary);
+            -webkit-text-fill-color: var(--text-primary);
+            font-weight: 600;
         }
         .tab-content {
             display: none;
@@ -130,35 +151,34 @@
             width: 100%;
         }
         .tab-button.active {
-            color: var(--neon-cyan);
+            color: var(--color-3);
         }
         
         /* 霓虹发光效果 */
         .neon-glow {
             text-shadow: 
-                0 0 5px var(--neon-cyan),
-                0 0 10px var(--neon-cyan),
-                0 0 15px var(--neon-cyan),
-                0 0 20px var(--neon-cyan);
+                0 0 5px var(--color-3),
+                0 0 10px var(--color-3),
+                0 0 15px var(--color-4);
         }
         
         /* 代码风格的边框 */
         .code-border {
-            border: 1px solid rgba(0, 255, 255, 0.2);
+            border: 1px solid var(--color-3);
             box-shadow: 
-                inset 0 0 20px rgba(0, 255, 255, 0.05),
-                0 0 30px rgba(0, 255, 255, 0.1);
+                inset 0 0 20px var(--accent-glow),
+                0 0 30px var(--accent-glow);
         }
         
         /* 技能进度条的霓虹效果 */
         .skill-bar {
             background: linear-gradient(90deg, 
                 transparent, 
-                rgba(0, 255, 255, 0.5), 
-                rgba(0, 255, 255, 1),
-                rgba(179, 136, 255, 1)
+                var(--color-2), 
+                var(--color-3),
+                var(--color-4)
             );
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            box-shadow: 0 0 10px var(--accent-glow);
         }
         
         .sidebar {
@@ -174,9 +194,9 @@
             background: transparent;
         }
         .sidebar::-webkit-scrollbar-thumb {
-            background: rgba(0, 255, 255, 0.3);
+            background: var(--color-3);
             border-radius: 3px;
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 10px var(--accent-glow);
         }
         .sidebar-link {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -190,20 +210,20 @@
             transform: translateY(-50%);
             width: 0;
             height: 100%;
-            background: rgba(0, 255, 255, 0.1);
+            background: var(--color-2);
             transition: width 0.3s ease;
         }
         .sidebar-link:hover {
-            color: #00FFFF;
+            color: var(--color-3);
             transform: translateX(6px);
         }
         .sidebar-link:hover::before {
             width: 3px;
         }
         .sidebar-link.active {
-            color: #00FFFF;
-            border-left: 2px solid #00FFFF;
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            color: var(--color-3);
+            border-left: 2px solid var(--color-3);
+            text-shadow: 0 0 10px var(--accent-glow);
         }
         @media (max-width: 1024px) {
             .sidebar {
@@ -212,13 +232,13 @@
         }
     </style>
 </head>
-<body class="bg-black text-white font-sans min-h-screen" style="background: #000000;">
+<body class="font-sans min-h-screen">
     <!-- Header with Navigation -->
-    <header class="sticky top-0 z-50 bg-black/95 backdrop-blur-sm border-b border-cyan-500/20" style="background: rgba(0, 0, 0, 0.95);">
+    <header class="sticky top-0 z-50 backdrop-blur-sm border-b" style="background: var(--color-1); border-color: var(--color-3);">
         <div class="max-w-6xl mx-auto px-6 py-4">
             <div class="flex justify-between items-center">
                 <h1 class="text-2xl font-bold gradient-text">Leiwencheng</h1>
-                <button id="lang-switch" class="px-4 py-2 text-white rounded-lg transition-all duration-200 font-medium code-border hover:neon-glow" style="background: transparent; border: 1px solid rgba(0, 255, 255, 0.3); color: #00FFFF;">
+                <button id="lang-switch" class="px-4 py-2 rounded-lg transition-all duration-200 font-medium code-border hover:neon-glow" style="background: var(--color-2); border: 1px solid var(--color-3); color: var(--text-primary);">
                     <span id="lang-text">English</span>
                 </button>
             </div>
@@ -226,7 +246,7 @@
     </header>
 
     <!-- Tab Navigation -->
-    <nav class="sticky top-[73px] z-40 bg-black/95 backdrop-blur-sm border-b border-cyan-500/20" style="background: rgba(0, 0, 0, 0.95);">
+    <nav class="sticky top-[73px] z-40 backdrop-blur-sm border-b" style="background: var(--color-1); border-color: var(--color-3);">
         <div class="max-w-6xl mx-auto px-6">
             <div class="flex space-x-1" id="tab-navigation">
                 <button class="tab-button active px-6 py-3 text-sm font-medium text-gray-300 hover:text-cyan-400" data-tab="landing">
@@ -727,7 +747,7 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-black border-t border-cyan-500/20 py-8" style="background: #000000;">
+    <footer class="border-t py-8" style="background: var(--color-1); border-color: var(--color-3);">
         <div class="max-w-6xl mx-auto px-6 text-center">
             <p class="text-gray-400">
                 <span id="footer-text">© 2024 Leiwencheng. 用技术创造价值。</span>
